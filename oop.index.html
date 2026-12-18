@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Investment Calculator Hub — SIP, EMI, Loan, SWP, CAGR, FD, RD & Retirement Calculators (India)</title>
+<meta name="description" content="Free online SIP, Lumpsum, SWP, CAGR, EMI, Loan, Goal SIP, FD, RD and Retirement calculators for Indian investors. Accurate, mobile-friendly and easy to use.">
+<link rel="canonical" href="https://example.com/investment-calculator-hub">
+<meta property="og:title" content="Investment Calculator Hub — Free Financial Calculators for India">
+<meta property="og:description" content="SIP, Lumpsum, SWP, CAGR, EMI, Loan, Goal SIP, FD, RD and Retirement calculators — all in one place.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Investment Calculator Hub">
+<meta name="twitter:description" content="Free SIP, EMI, Loan, SWP, CAGR, FD, RD and Retirement calculators for Indian investors.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Investment Calculator Hub",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "description": "Free online SIP, Lumpsum, SWP, CAGR, EMI, Loan, Goal SIP, FD, RD and Retirement calculators for Indian investors.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+}
+</script>
+<style>
+  :root{
+    --bg:#0b0f1a;
+    --card:#161d2e;
+    --card2:#1c2438;
+    --accent:#22c55e;
+    --accent2:#3b82f6;
+    --text:#e8ecf4;
+    --muted:#8b93a7;
+    --border:#2a3350;
+    --danger:#ef4444;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',Roboto,-apple-system,sans-serif;
+    background:linear-gradient(160deg,#0b0f1a,#141b2d 60%,#0f1420);
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom:60px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:var(--accent2);}
+  :focus-visible{outline:2px solid var(--accent2); outline-offset:2px; border-radius:4px;}
+
+  header{ text-align:center; padding:28px 16px 16px; }
+  header h1{ font-size:1.5rem; background:linear-gradient(90deg,#22c55e,#3b82f6); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:.3px; }
+  header p{ color:var(--muted); margin-top:6px; font-size:.85rem; }
+
+  .disclaimer{
+    max-width:900px; margin:0 auto 18px; padding:12px 16px;
+    background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.25);
+    border-radius:10px; font-size:.76rem; color:var(--muted); text-align:center;
+  }
+
+  .tabs{
+    display:flex; flex-wrap:nowrap; overflow-x:auto; gap:8px;
+    padding:0 16px 20px; max-width:900px; margin:0 auto;
+    -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+  }
+  .tabs::-webkit-scrollbar{height:4px;}
+  .tabs::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+  .tab{
+    flex:0 0 auto; padding:11px 16px; background:var(--card);
+    border:1px solid var(--border); border-radius:10px; cursor:pointer;
+    font-size:.83rem; color:var(--muted); transition:background .2s,color .2s,border-color .2s;
+    white-space:nowrap; min-height:40px;
+  }
+  .tab.active{ background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0f1a; font-weight:700; border-color:transparent; }
+  .tab:hover:not(.active){ border-color:var(--accent2); color:var(--text); }
+
+  .container{ max-width:900px; margin:0 auto; padding:0 16px; }
+  .panel{ display:none; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin-bottom:20px; }
+  .panel.active{ display:block; }
+
+  .panel-head h2{ font-size:1.15rem; margin-bottom:4px; }
+  .panel-head .sub{ color:var(--muted); font-size:.8rem; margin-bottom:6px; }
+
+  .calc-toolbar{ display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 20px; }
+  .btn-sm{
+    padding:9px 14px; background:var(--card2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:.78rem; cursor:pointer; min-height:38px;
+  }
+  .btn-sm:hover{ border-color:var(--accent2); }
+  .btn-sm.danger{ color:var(--danger); border-color:rgba(239,68,68,.4); }
+  .btn-sm.active-toggle{ background:var(--accent2); color:#0b0f1a; border-color:transparent; font-weight:600; }
+
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:8px; }
+  @media(max-width:520px){ .grid{ grid-template-columns:1fr; } }
+
+  .field label{ display:block; font-size:.78rem; color:var(--muted); margin-bottom:6px; }
+  .field .value{ float:right; color:var(--accent); font-weight:700; }
+  input[type=number]{
+    width:100%; padding:11px 12px; background:var(--card2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:.95rem; min-height:42px;
+  }
+  input[type=range]{ width:100%; margin-top:8px; accent-color:var(--accent); min-height:24px; }
+  input[type=date]{
+    width:100%; padding:10px 12px; background:var(--card2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:.9rem; min-height:42px; color-scheme:dark;
+  }
+  select{
+    width:100%; padding:11px 12px; background:var(--card2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-size:.9rem; min-height:42px;
+  }
+  .checkbox-field label{ display:flex; align-items:center; gap:10px; font-size:.85rem; color:var(--text); cursor:pointer; }
+  .checkbox-field input[type=checkbox]{ width:18px; height:18px; accent-color:var(--accent); flex:0 0 auto; }
+
+  .validation-msg{
+    color:var(--danger); background:rgba(239,68,68,.1); border:1px solid rgba(239,68,68,.3);
+    padding:11px 14px; border-radius:8px; margin:14px 0; font-size:.85rem;
+  }
+
+  .results{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0; }
+  @media(max-width:560px){ .results{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:400px){ .results{ grid-template-columns:1fr; } }
+  .result-card{ background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:14px; text-align:center; }
+  .result-card .label{ font-size:.72rem; color:var(--muted); line-height:1.3; }
+  .result-card .amount{ font-size:1.05rem; font-weight:700; margin-top:6px; word-break:break-word; }
+  .result-card.highlight{ border-color:var(--accent); background:rgba(34,197,94,.06); }
+  .result-card.highlight .amount{ color:var(--accent); }
+
+  .chart-wrap{ background:var(--card2); border-radius:12px; padding:16px; margin-top:14px; height:250px; position:relative; }
+
+  .table-toolbar{ display:flex; gap:8px; margin-top:16px; }
+  .table-wrap{ margin-top:10px; max-height:320px; overflow:auto; border:1px solid var(--border); border-radius:12px; -webkit-overflow-scrolling:touch; }
+  table{ width:100%; border-collapse:collapse; font-size:.8rem; min-width:420px; }
+  thead th{ position:sticky; top:0; background:var(--card2); color:var(--muted); text-align:right; padding:10px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  thead th:first-child, tbody td:first-child{ text-align:left; }
+  tbody td{ text-align:right; padding:8px 12px; border-bottom:1px solid var(--border); color:var(--text); white-space:nowrap; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:rgba(255,255,255,.03); }
+
+  .assumptions{
+    background:var(--card2); border-left:3px solid var(--accent2); padding:12px 16px;
+    border-radius:8px; font-size:.78rem; color:var(--muted); margin:18px 0;
+  }
+  .assumptions strong{ color:var(--text); }
+  .assumptions ul{ margin:8px 0 0 18px; }
+  .assumptions li{ margin-bottom:4px; }
+
+  .learn-inline{ margin-top:30px; padding-top:20px; border-top:2px solid var(--border); }
+  .learn-title{ font-size:1.15rem; margin-bottom:4px; }
+  .learn-section{ margin-top:22px; padding-top:18px; border-top:1px solid var(--border); }
+  .learn-title + .learn-section{ margin-top:12px; padding-top:0; border-top:none; }
+  .learn-section h4{ font-size:1.05rem; margin-bottom:10px; }
+  .learn-inline p{ color:var(--muted); font-size:.9rem; line-height:1.7; margin-bottom:10px; }
+  .learn-inline ul, .learn-inline ol{ margin:0 0 12px 20px; color:var(--muted); font-size:.9rem; line-height:1.7; }
+  .learn-inline li{ margin-bottom:6px; }
+  .learn-inline strong{ color:var(--text); }
+  .formula{ background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin:10px 0 14px; font-family:Consolas,Menlo,monospace; font-size:.85rem; color:var(--accent); overflow-x:auto; line-height:1.7; }
+  .example-box{ background:rgba(34,197,94,.07); border-left:3px solid var(--accent); border-radius:8px; padding:12px 14px; margin:12px 0; color:var(--muted); font-size:.88rem; line-height:1.7; }
+  .note-box{ background:rgba(245,158,11,.07); border-left:3px solid #f59e0b; border-radius:8px; padding:12px 14px; margin:12px 0; color:var(--muted); font-size:.85rem; line-height:1.7; }
+
+  .saved-toggle-btn{
+    position:fixed; bottom:18px; right:18px; z-index:50;
+    background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#0b0f1a;
+    border:none; border-radius:30px; padding:13px 18px; font-weight:700; font-size:.85rem;
+    cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,.4); min-height:44px;
+  }
+  .saved-drawer{
+    position:fixed; top:0; right:-100%; width:330px; max-width:90vw; height:100%;
+    background:var(--card); border-left:1px solid var(--border); z-index:100;
+    transition:right .3s ease; padding:20px; overflow-y:auto;
+  }
+  .saved-drawer.open{ right:0; }
+  .saved-drawer-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .saved-item{ display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+  .saved-actions{ display:flex; gap:6px; flex:0 0 auto; }
+  .muted-note{ color:var(--muted); font-size:.75rem; }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay[hidden]{ display:none; }
+  .modal-box{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; max-width:360px; width:100%; }
+  .modal-box h4{ margin-bottom:12px; font-size:1rem; }
+  .modal-box p{ font-size:.82rem; color:var(--muted); margin-bottom:14px; }
+  .modal-box input[type=text]{ width:100%; padding:10px 12px; background:var(--card2); border:1px solid var(--border); border-radius:8px; color:var(--text); margin-bottom:16px; font-size:.9rem; min-height:42px; }
+  .modal-actions{ display:flex; gap:8px; justify-content:flex-end; }
+  .storage-warning{ background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.35); color:#f59e0b; font-size:.74rem; padding:10px 12px; border-radius:8px; margin-bottom:14px; }
+  .storage-warning[hidden]{ display:none; }
+  .toast-msg{ position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:var(--card2); border:1px solid var(--border); color:var(--text); padding:10px 16px; border-radius:10px; font-size:.82rem; z-index:250; box-shadow:0 4px 20px rgba(0,0,0,.4); }
+
+  footer{ text-align:center; color:var(--muted); font-size:.74rem; margin-top:30px; padding:0 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💰 Investment Calculator Hub</h1>
+  <p>SIP • Lumpsum • SWP • CAGR • EMI • Loan • Goal SIP • FD • RD • Retirement</p>
+</header>
+
+<div class="disclaimer">💡 Made to help you plan your money with confidence. Results are estimates based on the numbers you enter. Real returns, taxes and fees can differ, and market returns are never guaranteed. For big decisions, a quick word with a SEBI-registered advisor always helps.</div>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Calculator selection"></nav>
+
+<main class="container" id="panels"></main>
+
+<button type="button" class="saved-toggle-btn" onclick="openDrawer()" aria-haspopup="true">💾 Saved</button>
+<aside class="saved-drawer" id="saved-drawer" aria-label="Saved calculations">
+  <div class="saved-drawer-header">
+    <h3>Saved Calculations</h3>
+    <button type="button" class="btn-sm" onclick="closeDrawer()" aria-label="Close">✕</button>
+  </div>
+  <div class="storage-warning" id="storage-warning" hidden>⚠️ Your browser is blocking persistent storage here. Saves will last only until you close this page. Try opening this file directly in your browser (not inside another app's preview) for permanent saving.</div>
+  <div id="saved-list"></div>
+  <button type="button" class="btn-sm danger" style="margin-top:12px;width:100%;" onclick="clearAllSaved()">Clear All</button>
+</aside>
+
+<div class="modal-overlay" id="modal-overlay" hidden>
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<footer>Estimates are indicative and for educational purposes only — not financial advice. Made with ❤️ for smarter financial planning.</footer>
+
+<script>
+'use strict';
+
+/* =========================================================
+   1. UTILITIES
+   ========================================================= */
+function toNum(v){ const n = parseFloat(v); return isFinite(n) ? n : 0; }
+
+function fmtINR(n){
+  if(n === null || n === undefined || !isFinite(n)) return '—';
+  const sign = n < 0 ? '-' : '';
+  return sign + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+}
+
+function fmtShortINR(n){
+  if(!isFinite(n)) return '—';
+  const abs = Math.abs(n), sign = n < 0 ? '-' : '';
+  if(abs >= 10000000) return sign + '₹' + (abs/10000000).toFixed(1) + 'Cr';
+  if(abs >= 100000) return sign + '₹' + (abs/100000).toFixed(1) + 'L';
+  return fmtINR(n);
+}
+
+function debounce(fn, wait){
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+}
+
+function monthlyRate(annualPct){ return annualPct / 1200; }
+
+/* =========================================================
+   2. STORAGE (Save / Load / Delete / Share)
+   Uses a custom in-page modal instead of prompt()/confirm(),
+   since those native dialogs are blocked in many sandboxed
+   previews and would otherwise fail silently. Falls back to
+   an in-memory list if localStorage itself is unavailable.
+   ========================================================= */
+const STORAGE_KEY = 'ich_saved_v1';
+let memoryFallback = [];
+
+function storageIsAvailable(){
+  try{
+    const testKey = '__ich_test__';
+    localStorage.setItem(testKey, '1');
+    localStorage.removeItem(testKey);
+    return true;
+  } catch(e){ return false; }
+}
+const STORAGE_OK = storageIsAvailable();
+
+function getSaved(){
+  if(!STORAGE_OK) return memoryFallback;
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch(e){ return []; }
+}
+function setSaved(list){
+  if(!STORAGE_OK){ memoryFallback = list; return true; }
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); return true; }
+  catch(e){ memoryFallback = list; return false; }
+}
+
+// ---- Custom modal (replaces blocked prompt()/confirm()) ----
+function openModal(html){
+  document.getElementById('modal-box').innerHTML = html;
+  document.getElementById('modal-overlay').hidden = false;
+  const firstInput = document.getElementById('modal-box').querySelector('input,button');
+  if(firstInput) firstInput.focus();
+}
+function closeModal(){ document.getElementById('modal-overlay').hidden = true; }
+
+function showToast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast-msg';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+
+function saveCalc(calcId, event){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  if(!cfg) return;
+  const defaultLabel = `${cfg.name} - ${new Date().toLocaleDateString('en-IN')}`;
+  openModal(`
+    <h4>Save this ${cfg.name} calculation</h4>
+    <input type="text" id="modal-label-input" value="${defaultLabel}" onkeydown="if(event.key==='Enter'){confirmSaveCalc('${calcId}')}">
+    <div class="modal-actions">
+      <button type="button" class="btn-sm" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn-sm active-toggle" onclick="confirmSaveCalc('${calcId}')">Save</button>
+    </div>
+  `);
+}
+function confirmSaveCalc(calcId){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  if(!cfg) return;
+  const input = document.getElementById('modal-label-input');
+  const label = input ? input.value.trim() : '';
+  closeModal();
+  if(!label) return;
+  const values = getValues(cfg);
+  const all = getSaved();
+  all.push({ id: Date.now(), calcId, calcName: cfg.name, label, values, savedAt: new Date().toISOString() });
+  const ok = setSaved(all);
+  renderSavedList();
+  showToast(ok ? 'Saved!' : 'Saved for this session only (browser storage unavailable).');
+}
+
+function deleteSaved(id){ setSaved(getSaved().filter(x => x.id !== id)); renderSavedList(); }
+
+function clearAllSaved(){
+  openModal(`
+    <h4>Delete all saved calculations?</h4>
+    <p>This cannot be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-sm" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn-sm danger" onclick="confirmClearAll()">Delete All</button>
+    </div>
+  `);
+}
+function confirmClearAll(){
+  if(STORAGE_OK){ try{ localStorage.removeItem(STORAGE_KEY); } catch(e){ /* ignore */ } }
+  memoryFallback = [];
+  closeModal();
+  renderSavedList();
+}
+
+function loadSaved(id){
+  const item = getSaved().find(x => x.id === id);
+  if(!item) return;
+  const cfg = CALCULATORS.find(c => c.id === item.calcId);
+  if(!cfg) return;
+  activateTab(item.calcId);
+  cfg.fields.forEach(f => {
+    const elId = `${cfg.id}-${f.id}`;
+    const el = document.getElementById(elId);
+    if(!el) return;
+    if(f.type === 'checkbox'){ el.checked = !!item.values[f.id]; }
+    else{
+      el.value = item.values[f.id];
+      const range = document.getElementById(elId + '-range'); if(range) range.value = el.value;
+      const val = document.getElementById(elId + '-val'); if(val) val.textContent = (f.prefix||'') + el.value + (f.suffix||'');
+    }
+  });
+  doCalc(cfg.id);
+  closeDrawer();
+}
+
+function renderSavedList(){
+  const list = getSaved();
+  const el = document.getElementById('saved-list');
+  if(!el) return;
+  if(list.length === 0){ el.innerHTML = '<p class="muted-note">No saved calculations yet.</p>'; return; }
+  el.innerHTML = list.slice().reverse().map(item => `
+    <div class="saved-item">
+      <div><strong style="font-size:.85rem;">${item.calcName}</strong><br><span class="muted-note">${item.label}</span></div>
+      <div class="saved-actions">
+        <button type="button" class="btn-sm" onclick="loadSaved(${item.id})">Load</button>
+        <button type="button" class="btn-sm danger" onclick="deleteSaved(${item.id})" aria-label="Delete">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+function openDrawer(){
+  document.getElementById('saved-drawer').classList.add('open');
+  const warn = document.getElementById('storage-warning');
+  if(warn) warn.hidden = STORAGE_OK;
+  renderSavedList();
+}
+function closeDrawer(){ document.getElementById('saved-drawer').classList.remove('open'); }
+
+function shareCalc(calcId, event){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  if(!cfg) return;
+  const v = getValues(cfg);
+  const params = new URLSearchParams();
+  cfg.fields.forEach(f => { params.set(f.id, f.type === 'checkbox' ? (v[f.id] ? '1' : '0') : v[f.id]); });
+  const url = `${location.origin}${location.pathname}#${calcId}?${params.toString()}`;
+  copyToClipboard(url, event ? event.currentTarget : null);
+}
+
+function copyToClipboard(text, btn){
+  const done = () => toast(btn, 'Copied!');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); cb && cb(); } catch(e){ /* copy not supported */ }
+  document.body.removeChild(ta);
+}
+function toast(btn, msg){
+  if(!btn) return;
+  const orig = btn.textContent;
+  btn.textContent = msg;
+  setTimeout(() => { btn.textContent = orig; }, 1500);
+}
+
+function buildResultsText(calcId){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  const container = document.getElementById(calcId + '-results');
+  if(!container) return '';
+  const lines = [...container.querySelectorAll('.result-card')].map(c => {
+    const label = c.querySelector('.label').textContent;
+    const amount = c.querySelector('.amount').textContent;
+    return `${label}: ${amount}`;
+  });
+  return `${cfg ? cfg.name : calcId} — Investment Calculator Hub\n${lines.join('\n')}`;
+}
+function copyResults(calcId, event){
+  copyToClipboard(buildResultsText(calcId), event ? event.currentTarget : null);
+}
+
+/* =========================================================
+   3. CHART HELPERS (update in place instead of destroy/recreate)
+   ========================================================= */
+const chartInstances = {};
+
+function defaultChartOptions(type){
+  const base = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { labels: { color: '#e8ecf4', font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => {
+        const v = (ctx.parsed && ctx.parsed.y !== undefined) ? ctx.parsed.y : ctx.parsed;
+        return `${ctx.dataset.label || ctx.label}: ${fmtINR(v)}`;
+      }}}
+    }
+  };
+  if(type === 'line' || type === 'bar'){
+    base.scales = {
+      x: { ticks: { color: '#8b93a7' }, grid: { color: '#2a3350' } },
+      y: { ticks: { color: '#8b93a7', callback: v => fmtShortINR(v) }, grid: { color: '#2a3350' } }
+    };
+  }
+  return base;
+}
+
+function renderChartOpt(canvasId, type, data){
+  const canvas = document.getElementById(canvasId);
+  if(!canvas) return;
+  const existing = chartInstances[canvasId];
+  if(existing && existing.config.type === type){
+    existing.data = data;
+    existing.update();
+  } else {
+    if(existing) existing.destroy();
+    chartInstances[canvasId] = new Chart(canvas.getContext('2d'), { type, data, options: defaultChartOptions(type) });
+  }
+}
+
+/* =========================================================
+   4. TABLE HELPERS
+   ========================================================= */
+function renderYearTable(calcId, rows, cols){
+  const thead = document.getElementById(calcId + '-thead');
+  const tbody = document.getElementById(calcId + '-tbody');
+  if(!thead || !tbody) return;
+  thead.innerHTML = '<tr>' + cols.map(c => `<th>${c.label}</th>`).join('') + '</tr>';
+  tbody.innerHTML = rows.map(r => '<tr>' + cols.map(c => `<td>${c.fmt ? c.fmt(r[c.key]) : r[c.key]}</td>`).join('') + '</tr>').join('');
+}
+
+function aggregateYearly(schedule){
+  const out = [];
+  let principal = 0, interest = 0;
+  schedule.forEach((row, i) => {
+    principal += row.principal; interest += row.interest;
+    if((i + 1) % 12 === 0 || i === schedule.length - 1){
+      out.push({ year: Math.ceil((i + 1) / 12), principal, interest, balance: row.balance });
+      principal = 0; interest = 0;
+    }
+  });
+  return out;
+}
+
+function renderScheduleTable(calcId, schedule, mode){
+  const thead = document.getElementById(calcId + '-thead');
+  const tbody = document.getElementById(calcId + '-tbody');
+  if(!thead || !tbody) return;
+  if(mode === 'monthly'){
+    thead.innerHTML = '<tr><th>Month</th><th>Principal</th><th>Interest</th><th>Balance</th></tr>';
+    tbody.innerHTML = schedule.map(r => `<tr><td>${r.month}</td><td>${fmtINR(r.principal)}</td><td>${fmtINR(r.interest)}</td><td>${fmtINR(r.balance)}</td></tr>`).join('');
+  } else {
+    const rows = aggregateYearly(schedule);
+    thead.innerHTML = '<tr><th>Year</th><th>Principal Paid</th><th>Interest Paid</th><th>Balance</th></tr>';
+    tbody.innerHTML = rows.map(r => `<tr><td>${r.year}</td><td>${fmtINR(r.principal)}</td><td>${fmtINR(r.interest)}</td><td>${fmtINR(r.balance)}</td></tr>`).join('');
+  }
+}
+
+const tableModes = {};
+function renderTableToolbar(calcId, mode){
+  const el = document.getElementById(calcId + '-table-toolbar');
+  if(!el) return;
+  el.innerHTML = `
+    <button type="button" class="btn-sm ${mode==='yearly'?'active-toggle':''}" onclick="setTableMode('${calcId}','yearly')">Yearly View</button>
+    <button type="button" class="btn-sm ${mode==='monthly'?'active-toggle':''}" onclick="setTableMode('${calcId}','monthly')">Monthly View</button>
+  `;
+}
+function setTableMode(calcId, mode){ tableModes[calcId] = mode; doCalc(calcId); }
+
+/* =========================================================
+   5. GENERIC FIELD / RESULT RENDERING
+   ========================================================= */
+function fieldHTML(calcId, f){
+  const id = `${calcId}-${f.id}`;
+  if(f.type === 'select'){
+    return `<div class="field"><label for="${id}">${f.label}</label>
+      <select id="${id}">${f.options.map(o => `<option value="${o.value}" ${o.value == f.default ? 'selected' : ''}>${o.label}</option>`).join('')}</select>
+    </div>`;
+  }
+  if(f.type === 'checkbox'){
+    return `<div class="field checkbox-field"><label for="${id}"><input type="checkbox" id="${id}" ${f.default ? 'checked' : ''}> ${f.label}</label></div>`;
+  }
+  return `<div class="field">
+    <label for="${id}">${f.label} <span class="value" id="${id}-val">${f.prefix||''}${f.default}${f.suffix||''}</span></label>
+    <input type="number" id="${id}" value="${f.default}" min="${f.min}" max="${f.max}" step="${f.step}" inputmode="decimal">
+    <input type="range" id="${id}-range" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.default}" aria-hidden="true" tabindex="-1">
+  </div>`;
+}
+
+function renderResultCards(containerId, cards){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = cards.map(c => `<div class="result-card ${c.highlight ? 'highlight' : ''}"><div class="label">${c.label}</div><div class="amount">${c.value}</div></div>`).join('');
+}
+
+function showError(calcId, msg){
+  const el = document.getElementById(calcId + '-error');
+  if(!el) return;
+  if(msg){ el.textContent = msg; el.hidden = false; const r = document.getElementById(calcId + '-results'); if(r) r.innerHTML = ''; }
+  else { el.hidden = true; }
+}
+
+/* =========================================================
+   6. CALCULATION FUNCTIONS
+   (full precision kept internally; rounding only at display time)
+   ========================================================= */
+
+// ---- SIP (with real step-up support) ----
+function calcSIP(v){
+  if(v.amount <= 0) return { error: 'Please enter a valid monthly SIP amount.' };
+  if(v.years <= 0) return { error: 'Please enter a valid time period.' };
+  const n = Math.round(v.years * 12);
+  const r = monthlyRate(v.return);
+  let balance = 0, invested = 0, currentSIP = v.amount;
+  const yearly = [];
+  for(let m = 1; m <= n; m++){
+    if(m > 1 && (m - 1) % 12 === 0 && v.stepup > 0) currentSIP *= (1 + v.stepup / 100);
+    // Instalment assumed at the beginning of the month, then it earns that month's return.
+    balance = (balance + currentSIP) * (1 + r);
+    invested += currentSIP;
+    if(m % 12 === 0 || m === n) yearly.push({ year: Math.ceil(m / 12), invested, corpus: balance });
+  }
+  const returns = balance - invested;
+  return { invested, returns, corpus: balance, yearly };
+}
+function renderSIP(result, values){
+  if(result.error){ showError('sip', result.error); return; }
+  showError('sip', null);
+  const cards = [
+    { label: 'Total Invested', value: fmtINR(result.invested) },
+    { label: 'Estimated Returns', value: fmtINR(result.returns) },
+    { label: 'Final Corpus', value: fmtINR(result.corpus), highlight: true },
+  ];
+  renderResultCards('sip-results', cards);
+  renderChartOpt('sip-invested-returns', 'doughnut', {
+    labels: ['Invested', 'Returns'],
+    datasets: [{ data: [result.invested, result.returns], backgroundColor: ['#3b82f6', '#22c55e'], borderWidth: 0 }]
+  });
+  renderChartOpt('sip-growth', 'line', {
+    labels: result.yearly.map(y => 'Yr ' + y.year),
+    datasets: [{ label: 'Corpus', data: result.yearly.map(y => Math.round(y.corpus)), borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,.15)', fill: true, tension: .3 }]
+  });
+  renderYearTable('sip', result.yearly, [
+    { label: 'Year', key: 'year' },
+    { label: 'Cumulative Invested', key: 'invested', fmt: fmtINR },
+    { label: 'Corpus', key: 'corpus', fmt: fmtINR },
+  ]);
+}
+
+// ---- Lumpsum (with dated top-ups) ----
+function calcLumpsum(v){
+  if(v.initial <= 0) return { error: 'Please enter a valid initial investment amount.' };
+  if(v.years <= 0) return { error: 'Please enter a valid time period.' };
+  const years = Math.round(v.years);
+  let corpus = v.initial, invested = v.initial;
+  const yearly = [{ year: 0, invested, corpus }];
+  for(let y = 1; y <= years; y++){
+    corpus *= (1 + v.return / 100);
+    if(v.topup > 0 && y < years){ corpus += v.topup; invested += v.topup; }
+    yearly.push({ year: y, invested, corpus });
+  }
+  return { invested, returns: corpus - invested, corpus, yearly };
+}
+function renderLumpsum(result){
+  if(result.error){ showError('lumpsum', result.error); return; }
+  showError('lumpsum', null);
+  renderResultCards('lumpsum-results', [
+    { label: 'Total Invested', value: fmtINR(result.invested) },
+    { label: 'Estimated Returns', value: fmtINR(result.returns) },
+    { label: 'Final Corpus', value: fmtINR(result.corpus), highlight: true },
+  ]);
+  renderChartOpt('lumpsum-invested-returns', 'doughnut', {
+    labels: ['Invested', 'Returns'],
+    datasets: [{ data: [result.invested, result.returns], backgroundColor: ['#3b82f6', '#22c55e'], borderWidth: 0 }]
+  });
+  renderChartOpt('lumpsum-growth', 'line', {
+    labels: result.yearly.map(y => 'Yr ' + y.year),
+    datasets: [{ label: 'Corpus', data: result.yearly.map(y => Math.round(y.corpus)), borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,.15)', fill: true, tension: .3 }]
+  });
+  renderYearTable('lumpsum', result.yearly, [
+    { label: 'Year', key: 'year' },
+    { label: 'Cumulative Invested', key: 'invested', fmt: fmtINR },
+    { label: 'Corpus', key: 'corpus', fmt: fmtINR },
+  ]);
+}
+
+// ---- SWP (withdrawal capped at available balance; stops at exhaustion) ----
+function calcSWP(v){
+  if(v.corpus <= 0) return { error: 'Please enter a valid corpus amount.' };
+  if(v.withdrawal <= 0) return { error: 'Please enter a valid monthly withdrawal amount.' };
+  if(v.years <= 0) return { error: 'Please enter a valid duration.' };
+  const n = Math.round(v.years * 12);
+  const r = monthlyRate(v.return);
+  let balance = v.corpus, totalWithdrawn = 0, currentW = v.withdrawal, exhaustedAt = null;
+  const yearly = [];
+  let yearWithdrawn = 0;
+  for(let m = 1; m <= n; m++){
+    if(m > 1 && (m - 1) % 12 === 0 && v.stepup > 0) currentW *= (1 + v.stepup / 100);
+    balance *= (1 + r);
+    const actual = Math.min(currentW, Math.max(balance, 0)); // never withdraw more than available
+    balance -= actual;
+    totalWithdrawn += actual;
+    yearWithdrawn += actual;
+    if(balance < 0.5) balance = 0;
+    if(balance <= 0 && exhaustedAt === null) exhaustedAt = m;
+    if(m % 12 === 0 || m === n || exhaustedAt === m){
+      yearly.push({ year: Math.ceil(m / 12), withdrawn: yearWithdrawn, balance });
+      yearWithdrawn = 0;
+    }
+    if(exhaustedAt) break;
+  }
+  return { totalWithdrawn, balance, exhaustedAt, totalMonths: n, yearly };
+}
+function renderSWP(result, values){
+  if(result.error){ showError('swp', result.error); return; }
+  showError('swp', null);
+  const lastsLabel = result.exhaustedAt
+    ? `${Math.floor(result.exhaustedAt/12)}y ${result.exhaustedAt%12}m into the plan`
+    : `Full ${values.years} years — balance remains`;
+  renderResultCards('swp-results', [
+    { label: 'Total Withdrawn', value: fmtINR(result.totalWithdrawn) },
+    { label: 'Remaining Balance', value: fmtINR(result.balance) },
+    { label: result.exhaustedAt ? 'Corpus Exhausted' : 'Corpus Lasts', value: lastsLabel, highlight: true },
+  ]);
+  renderChartOpt('swp-balance', 'line', {
+    labels: result.yearly.map(y => 'Yr ' + y.year),
+    datasets: [{ label: 'Balance', data: result.yearly.map(y => Math.round(y.balance)), borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,.15)', fill: true, tension: .3 }]
+  });
+  renderYearTable('swp', result.yearly, [
+    { label: 'Year', key: 'year' },
+    { label: 'Withdrawn', key: 'withdrawn', fmt: fmtINR },
+    { label: 'Balance', key: 'balance', fmt: fmtINR },
+  ]);
+}
+
+// ---- CAGR ----
+function calcCAGR(v){
+  if(v.initial <= 0) return { error: 'Initial value must be greater than zero.' };
+  if(v.final < 0) return { error: 'Final value cannot be negative.' };
+  if(v.years <= 0) return { error: 'Duration must be greater than zero.' };
+  const cagr = (Math.pow(v.final / v.initial, 1 / v.years) - 1) * 100;
+  const absGrowth = ((v.final - v.initial) / v.initial) * 100;
+  const gain = v.final - v.initial;
+  const yearly = [];
+  const steps = Math.round(v.years);
+  for(let y = 0; y <= steps; y++) yearly.push({ year: y, value: v.initial * Math.pow(1 + cagr / 100, y) });
+  return { cagr, absGrowth, gain, yearly };
+}
+function renderCAGR(result){
+  if(result.error){ showError('cagr', result.error); return; }
+  showError('cagr', null);
+  renderResultCards('cagr-results', [
+    { label: 'Absolute Growth', value: result.absGrowth.toFixed(1) + '%' },
+    { label: 'CAGR (Annualised)', value: result.cagr.toFixed(2) + '%', highlight: true },
+    { label: 'Total Gain', value: fmtINR(result.gain) },
+  ]);
+  renderChartOpt('cagr-growth', 'line', {
+    labels: result.yearly.map(y => 'Yr ' + y.year),
+    datasets: [{ label: 'Projected Value', data: result.yearly.map(y => Math.round(y.value)), borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,.15)', fill: true, tension: .3 }]
+  });
+  renderYearTable('cagr', result.yearly, [
+    { label: 'Year', key: 'year' },
+    { label: 'Value', key: 'value', fmt: fmtINR },
+  ]);
+}
+
+// ---- EMI ----
+function calcEMI(v){
+  if(v.principal <= 0) return { error: 'Please enter a valid loan amount.' };
+  if(v.tenure <= 0) return { error: 'Please enter a valid time period.' };
+  const n = Math.round(v.tenure * 12);
+  const r = monthlyRate(v.rate);
+  const emi = v.rate === 0 ? v.principal / n : v.principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const totalPayment = emi * n;
+  const totalInterest = totalPayment - v.principal;
+  let balance = v.principal;
+  const schedule = [];
+  for(let m = 1; m <= n; m++){
+    const interestPart = v.rate === 0 ? 0 : balance * r;
+    let principalPart = emi - interestPart;
+    if(principalPart > balance) principalPart = balance;
+    balance -= principalPart;
+    if(balance < 0) balance = 0;
+    schedule.push({ month: m, principal: principalPart, interest: interestPart, balance });
+  }
+  return { emi, totalPayment, totalInterest, schedule, months: n };
+}
+function renderEMI(result, values){
+  if(result.error){ showError('emi', result.error); return; }
+  showError('emi', null);
+  renderResultCards('emi-results', [
+    { label: 'Monthly EMI', value: fmtINR(result.emi), highlight: true },
+    { label: 'Total Interest', value: fmtINR(result.totalInterest) },
+    { label: 'Total Payment', value: fmtINR(result.totalPayment) },
+  ]);
+  renderChartOpt('emi-principal-interest', 'doughnut', {
+    labels: ['Principal', 'Total Interest'],
+    datasets: [{ data: [values.principal, result.totalInterest], backgroundColor: ['#3b82f6', '#ef4444'], borderWidth: 0 }]
+  });
+  const mode = tableModes.emi || 'yearly';
+  renderTableToolbar('emi', mode);
+  renderScheduleTable('emi', result.schedule, mode);
+}
+
+// ---- Loan (with prepayment comparison — tenure-reduction model) ----
+function calcLoan(v){
+  if(v.principal <= 0) return { error: 'Please enter a valid loan amount.' };
+  if(v.tenure <= 0) return { error: 'Please enter a valid time period.' };
+  const n = Math.round(v.tenure * 12);
+  const r = monthlyRate(v.rate);
+  const baseEmi = v.rate === 0 ? v.principal / n : v.principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const withoutInterest = baseEmi * n - v.principal;
+
+  let balance = v.principal, month = 0, withInterest = 0;
+  const schedule = [];
+  while(balance > 0.5 && month < 1200){
+    month++;
+    const interestPart = v.rate === 0 ? 0 : balance * r;
+    let principalPart = baseEmi - interestPart;
+    let extra = v.extraMonthly;
+    if(month % 12 === 0) extra += v.annualLumpsum;
+    let totalPrincipalPart = principalPart + extra;
+    if(totalPrincipalPart > balance) totalPrincipalPart = balance;
+    balance -= totalPrincipalPart;
+    withInterest += interestPart;
+    schedule.push({ month, principal: totalPrincipalPart, interest: interestPart, balance });
+  }
+  const withMonths = month;
+  const withTotalPayment = v.principal + withInterest;
+
+  return {
+    baseEmi, n, withoutInterest, withoutTotalPayment: baseEmi * n,
+    withMonths, withInterest, withTotalPayment,
+    interestSaved: withoutInterest - withInterest,
+    monthsSaved: n - withMonths,
+    schedule
+  };
+}
+function renderLoan(result, values){
+  if(result.error){ showError('loan', result.error); return; }
+  showError('loan', null);
+  renderResultCards('loan-results', [
+    { label: 'EMI (unchanged)', value: fmtINR(result.baseEmi), highlight: true },
+    { label: 'Interest Saved by Prepaying', value: fmtINR(Math.max(result.interestSaved,0)) },
+    { label: 'Time Saved', value: `${Math.floor(result.monthsSaved/12)}y ${result.monthsSaved%12}m` },
+    { label: 'Interest — Without Prepayment', value: fmtINR(result.withoutInterest) },
+    { label: 'Interest — With Prepayment', value: fmtINR(result.withInterest) },
+    { label: 'Loan Closes In', value: `${Math.floor(result.withMonths/12)}y ${result.withMonths%12}m (of ${values.tenure}y)` },
+  ]);
+  const yearlyBal = aggregateYearly(result.schedule);
+  renderChartOpt('loan-balance', 'line', {
+    labels: yearlyBal.map(r => 'Yr ' + r.year),
+    datasets: [{ label: 'Balance', data: yearlyBal.map(r => Math.round(r.balance)), borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,.15)', fill: true, tension: .3 }]
+  });
+  renderChartOpt('loan-principal-interest', 'doughnut', {
+    labels: ['Principal', 'Interest Paid'],
+    datasets: [{ data: [values.principal, result.withInterest], backgroundColor: ['#3b82f6', '#ef4444'], borderWidth: 0 }]
+  });
+  const mode = tableModes.loan || 'yearly';
+  renderTableToolbar('loan', mode);
+  renderScheduleTable('loan', result.schedule, mode);
+}
+
+// ---- Goal SIP (solved via binary search — handles step-up) ----
+function calcGoalSIP(v){
+  if(v.target <= 0) return { error: 'Please enter a valid target amount.' };
+  if(v.years <= 0) return { error: 'Please enter a valid duration.' };
+  const n = Math.round(v.years * 12);
+  const r = monthlyRate(v.returnRate);
+  const fvExisting = v.currentSavings * Math.pow(1 + v.returnRate / 100, v.years);
+  const shortfall = v.target - fvExisting;
+  if(shortfall <= 0) return { requiredSIP: 0, fvExisting, shortfall: 0, message: 'Your current savings alone are projected to meet this goal.' };
+
+  function fvOfSIP(sip){
+    let balance = 0, current = sip;
+    for(let m = 1; m <= n; m++){
+      if(m > 1 && (m - 1) % 12 === 0 && v.stepup > 0) current *= (1 + v.stepup / 100);
+      balance = (balance + current) * (1 + r);
+    }
+    return balance;
+  }
+  let lo = 0, hi = Math.max(v.target, 1);
+  for(let i = 0; i < 60; i++){
+    const mid = (lo + hi) / 2;
+    if(fvOfSIP(mid) < shortfall) lo = mid; else hi = mid;
+  }
+  return { requiredSIP: (lo + hi) / 2, fvExisting, shortfall };
+}
+function renderGoalSIP(result){
+  if(result.error){ showError('goalsip', result.error); return; }
+  showError('goalsip', null);
+  if(result.message){
+    renderResultCards('goalsip-results', [
+      { label: 'Required Monthly SIP', value: fmtINR(0), highlight: true },
+      { label: 'Note', value: result.message },
+    ]);
+    return;
+  }
+  renderResultCards('goalsip-results', [
+    { label: 'Required Monthly SIP', value: fmtINR(result.requiredSIP), highlight: true },
+    { label: 'Future Value of Existing Savings', value: fmtINR(result.fvExisting) },
+    { label: 'Shortfall Covered by SIP', value: fmtINR(result.shortfall) },
+  ]);
+}
+
+// ---- FD ----
+function calcFD(v){
+  if(v.principal <= 0) return { error: 'Please enter a valid deposit amount.' };
+  if(v.years <= 0) return { error: 'Please enter a valid time period.' };
+  const n = Number(v.compounding);
+  const maturity = v.principal * Math.pow(1 + (v.rate / 100) / n, n * v.years);
+  return { maturity, interest: maturity - v.principal };
+}
+function renderFD(result, values){
+  if(result.error){ showError('fd', result.error); return; }
+  showError('fd', null);
+  renderResultCards('fd-results', [
+    { label: 'Maturity Amount', value: fmtINR(result.maturity), highlight: true },
+    { label: 'Interest Earned', value: fmtINR(result.interest) },
+    { label: 'Principal', value: fmtINR(values.principal) },
+  ]);
+  renderChartOpt('fd-principal-interest', 'doughnut', {
+    labels: ['Principal', 'Interest'],
+    datasets: [{ data: [values.principal, result.interest], backgroundColor: ['#3b82f6', '#22c55e'], borderWidth: 0 }]
+  });
+}
+
+// ---- RD ----
+function calcRD(v){
+  if(v.monthlyDeposit <= 0) return { error: 'Please enter a valid monthly deposit.' };
+  if(v.tenureMonths <= 0) return { error: 'Please enter a valid time period.' };
+  const r = monthlyRate(v.rate);
+  let balance = 0, invested = 0;
+  const months = Math.round(v.tenureMonths);
+  for(let m = 1; m <= months; m++){
+    balance = (balance + v.monthlyDeposit) * (1 + r);
+    invested += v.monthlyDeposit;
+  }
+  return { maturity: balance, invested, interest: balance - invested };
+}
+function renderRD(result){
+  if(result.error){ showError('rd', result.error); return; }
+  showError('rd', null);
+  renderResultCards('rd-results', [
+    { label: 'Maturity Amount', value: fmtINR(result.maturity), highlight: true },
+    { label: 'Total Deposited', value: fmtINR(result.invested) },
+    { label: 'Interest Earned', value: fmtINR(result.interest) },
+  ]);
+  renderChartOpt('rd-principal-interest', 'doughnut', {
+    labels: ['Deposited', 'Interest'],
+    datasets: [{ data: [result.invested, result.interest], backgroundColor: ['#3b82f6', '#22c55e'], borderWidth: 0 }]
+  });
+}
+
+// ---- Retirement ----
+function calcRetirement(v){
+  const yearsToRetire = v.retirementAge - v.currentAge;
+  const yearsInRetirement = v.lifeExpectancy - v.retirementAge;
+  if(yearsToRetire <= 0) return { error: 'Retirement age must be greater than current age.' };
+  if(yearsInRetirement <= 0) return { error: 'Life expectancy must be greater than retirement age.' };
+  if(v.monthlyExpenses <= 0) return { error: 'Please enter valid monthly expenses.' };
+
+  const futureMonthlyExpense = v.monthlyExpenses * Math.pow(1 + v.inflation / 100, yearsToRetire);
+  const realReturn = ((1 + v.postReturn / 100) / (1 + v.inflation / 100)) - 1;
+  const monthsInRetirement = yearsInRetirement * 12;
+  const realMonthlyRate = Math.pow(1 + realReturn, 1 / 12) - 1;
+
+  let requiredCorpus;
+  if(Math.abs(realMonthlyRate) < 0.00001) requiredCorpus = futureMonthlyExpense * monthsInRetirement;
+  else requiredCorpus = futureMonthlyExpense * (1 - Math.pow(1 + realMonthlyRate, -monthsInRetirement)) / realMonthlyRate;
+
+  const fvExisting = v.existingSavings * Math.pow(1 + v.preReturn / 100, yearsToRetire);
+  const shortfall = requiredCorpus - fvExisting;
+  let requiredSIP = 0;
+  if(shortfall > 0){
+    const rMonthly = monthlyRate(v.preReturn);
+    const nMonths = yearsToRetire * 12;
+    const factor = rMonthly === 0 ? nMonths : ((Math.pow(1 + rMonthly, nMonths) - 1) / rMonthly) * (1 + rMonthly);
+    requiredSIP = shortfall / factor;
+  }
+  return {
+    yearsToRetire, yearsInRetirement, futureMonthlyExpense, requiredCorpus, fvExisting,
+    shortfall: Math.max(shortfall, 0), surplus: shortfall < 0 ? -shortfall : 0, requiredSIP
+  };
+}
+function renderRetirement(result){
+  if(result.error){ showError('retirement', result.error); return; }
+  showError('retirement', null);
+  renderResultCards('retirement-results', [
+    { label: 'Required Retirement Corpus', value: fmtINR(result.requiredCorpus), highlight: true },
+    { label: 'Future Value of Existing Savings', value: fmtINR(result.fvExisting) },
+    { label: result.shortfall > 0 ? 'Required Monthly SIP' : 'Projected Surplus', value: result.shortfall > 0 ? fmtINR(result.requiredSIP) : fmtINR(result.surplus) },
+    { label: 'Future Monthly Expense at Retirement', value: fmtINR(result.futureMonthlyExpense) },
+    { label: 'Years to Retirement', value: result.yearsToRetire + ' years' },
+    { label: 'Years in Retirement', value: result.yearsInRetirement + ' years' },
+  ]);
+}
+
+/* =========================================================
+   7. CALCULATOR CONFIGURATION (declarative — drives rendering)
+   ========================================================= */
+const CALCULATORS = [
+  {
+    id: 'sip', name: 'SIP', icon: '📈',
+    desc: 'Estimate the future value of your monthly SIP, with a real, working annual step-up.',
+    fields: [
+      { id: 'amount', label: 'Monthly SIP Amount', min: 500, max: 200000, step: 500, default: 5000, prefix: '₹' },
+      { id: 'return', label: 'Expected Annual Return', min: 0, max: 30, step: 0.5, default: 12, suffix: '%' },
+      { id: 'years', label: 'Time Period', min: 1, max: 40, step: 1, default: 10, suffix: ' yrs' },
+      { id: 'stepup', label: 'Annual Step-up', min: 0, max: 50, step: 1, default: 10, suffix: '%' },
+    ],
+    charts: ['invested-returns', 'growth'], hasTable: true, toggleTable: false,
+    calc: calcSIP, render: renderSIP,
+    assumptions: [
+      'SIP instalment is assumed to be invested at the beginning of each month and starts earning returns from that month.',
+      'Step-up is applied at the start of every 12th instalment (once a year) and is included directly in the calculation, not just displayed.',
+      'Returns are assumed constant and compounded monthly — actual market-linked returns will vary.',
+      'Taxes, exit loads and fund expense ratios are not factored in.'
+    ],
+  },
+  {
+    id: 'lumpsum', name: 'Lumpsum', icon: '💵',
+    desc: 'Estimate the future value of a one-time investment, with optional annual top-ups.',
+    fields: [
+      { id: 'initial', label: 'Initial Investment', min: 1000, max: 10000000, step: 1000, default: 100000, prefix: '₹' },
+      { id: 'return', label: 'Expected Annual Return', min: 0, max: 30, step: 0.5, default: 12, suffix: '%' },
+      { id: 'years', label: 'Time Period', min: 1, max: 40, step: 1, default: 10, suffix: ' yrs' },
+      { id: 'topup', label: 'Annual Top-up (optional)', min: 0, max: 1000000, step: 1000, default: 0, prefix: '₹' },
+    ],
+    charts: ['invested-returns', 'growth'], hasTable: true,
+    calc: calcLumpsum, render: renderLumpsum,
+    assumptions: [
+      'Returns are compounded annually at a constant assumed rate.',
+      'Annual top-ups (if any) are added at each year-end, except the final year, and compound only for their own remaining holding period — not from day one.',
+      'Taxes and exit loads are not factored in.'
+    ],
+  },
+  {
+    id: 'swp', name: 'SWP', icon: '🏧',
+    desc: 'Model regular withdrawals from a corpus, with a real annual withdrawal step-up.',
+    fields: [
+      { id: 'corpus', label: 'Total Corpus', min: 10000, max: 10000000, step: 10000, default: 1000000, prefix: '₹' },
+      { id: 'withdrawal', label: 'Monthly Withdrawal', min: 500, max: 500000, step: 500, default: 8000, prefix: '₹' },
+      { id: 'return', label: 'Expected Annual Return', min: 0, max: 30, step: 0.5, default: 8, suffix: '%' },
+      { id: 'years', label: 'Time Period', min: 1, max: 40, step: 1, default: 10, suffix: ' yrs' },
+      { id: 'stepup', label: 'Annual Withdrawal Step-up', min: 0, max: 50, step: 1, default: 0, suffix: '%' },
+    ],
+    charts: ['balance'], hasTable: true,
+    calc: calcSWP, render: renderSWP,
+    assumptions: [
+      'Corpus is assumed to grow each month at the constant expected rate, and the withdrawal is deducted after that month\'s growth.',
+      'The actual monthly withdrawal is automatically capped at the available balance — it never exceeds what is left in the corpus, and calculations stop once the corpus reaches zero.',
+      'Withdrawal step-up (if set) is applied once a year and is included in the calculation.',
+      'Actual market performance, sequencing of returns, and taxation will affect real-world results.'
+    ],
+  },
+  {
+    id: 'cagr', name: 'CAGR', icon: '📊',
+    desc: 'Calculate the annualised growth rate between an initial and final investment value.',
+    fields: [
+      { id: 'initial', label: 'Initial Value', min: 1000, max: 100000000, step: 1000, default: 100000, prefix: '₹' },
+      { id: 'final', label: 'Final Value', min: 0, max: 100000000, step: 1000, default: 250000, prefix: '₹' },
+      { id: 'years', label: 'Time Period', min: 0.5, max: 40, step: 0.5, default: 5, suffix: ' yrs' },
+    ],
+    charts: ['growth'], hasTable: true,
+    calc: calcCAGR, render: renderCAGR,
+    assumptions: [
+      'Assumes a single initial investment and a single final value — it does not account for any additional contributions or withdrawals in between.',
+      'For SIPs, top-ups or irregular cash flows, CAGR is not the right measure, since it does not consider the timing of multiple contributions.'
+    ],
+  },
+  {
+    id: 'emi', name: 'EMI', icon: '🏠',
+    desc: 'Calculate your monthly loan instalment and view the full amortization schedule.',
+    fields: [
+      { id: 'principal', label: 'Loan Amount', min: 10000, max: 20000000, step: 10000, default: 2000000, prefix: '₹' },
+      { id: 'rate', label: 'Interest Rate', min: 0, max: 25, step: 0.1, default: 9, suffix: '%' },
+      { id: 'tenure', label: 'Time Period', min: 1, max: 30, step: 1, default: 20, suffix: ' yrs' },
+    ],
+    charts: ['principal-interest'], hasTable: true, toggleTable: true,
+    calc: calcEMI, render: renderEMI,
+    assumptions: [
+      'Assumes a fixed interest rate for the entire tenure.',
+      'EMI is calculated on a monthly reducing-balance basis; at 0% interest, EMI is simply the principal divided by the number of months.',
+      'Processing fees, insurance and other charges are not included.'
+    ],
+  },
+  {
+    id: 'loan', name: 'Loan', icon: '🏦',
+    desc: 'Compare loan repayment with and without prepayments — see interest and time saved.',
+    fields: [
+      { id: 'principal', label: 'Loan Amount', min: 10000, max: 20000000, step: 10000, default: 2000000, prefix: '₹' },
+      { id: 'rate', label: 'Interest Rate', min: 0, max: 25, step: 0.1, default: 9, suffix: '%' },
+      { id: 'tenure', label: 'Time Period', min: 1, max: 30, step: 1, default: 20, suffix: ' yrs' },
+      { id: 'extraMonthly', label: 'Extra Monthly Prepayment', min: 0, max: 200000, step: 500, default: 5000, prefix: '₹' },
+      { id: 'annualLumpsum', label: 'Annual Lump-sum Prepayment', min: 0, max: 2000000, step: 5000, default: 0, prefix: '₹' },
+    ],
+    charts: ['balance', 'principal-interest'], hasTable: true, toggleTable: true,
+    calc: calcLoan, render: renderLoan,
+    assumptions: [
+      'Uses the tenure-reduction model: your EMI stays the same as the original, and any prepayment directly reduces the outstanding principal so the loan closes earlier.',
+      'Extra monthly prepayment is applied every month; the annual lump-sum is applied once every 12th month.',
+      'Assumes a fixed interest rate throughout — floating-rate changes are not modelled.'
+    ],
+  },
+  {
+    id: 'goalsip', name: 'Goal SIP', icon: '🎯',
+    desc: 'Work backwards from a target amount to find the monthly SIP you need to invest.',
+    fields: [
+      { id: 'target', label: 'Target Amount', min: 100000, max: 100000000, step: 100000, default: 5000000, prefix: '₹' },
+      { id: 'currentSavings', label: 'Current Savings', min: 0, max: 100000000, step: 10000, default: 0, prefix: '₹' },
+      { id: 'returnRate', label: 'Expected Annual Return', min: 0, max: 30, step: 0.5, default: 12, suffix: '%' },
+      { id: 'years', label: 'Time to Goal', min: 1, max: 40, step: 1, default: 15, suffix: ' yrs' },
+      { id: 'stepup', label: 'Annual SIP Step-up', min: 0, max: 50, step: 1, default: 10, suffix: '%' },
+    ],
+    charts: [], hasTable: false,
+    calc: calcGoalSIP, render: renderGoalSIP,
+    assumptions: [
+      'Uses the same monthly-compounding, beginning-of-month SIP model as the SIP calculator, including a real step-up.',
+      'Existing savings are assumed to grow at the same expected return as the SIP.',
+      'The required SIP is solved numerically and may be off by a few rupees due to rounding.'
+    ],
+  },
+  {
+    id: 'fd', name: 'FD', icon: '🏛️',
+    desc: 'Calculate the maturity value of a Fixed Deposit at your chosen compounding frequency.',
+    fields: [
+      { id: 'principal', label: 'Deposit Amount', min: 1000, max: 10000000, step: 1000, default: 100000, prefix: '₹' },
+      { id: 'rate', label: 'Interest Rate', min: 0, max: 15, step: 0.1, default: 7, suffix: '%' },
+      { id: 'years', label: 'Time Period', min: 0.25, max: 20, step: 0.25, default: 5, suffix: ' yrs' },
+      { id: 'compounding', type: 'select', label: 'Compounding Frequency', default: 4, options: [
+        { value: 1, label: 'Yearly' }, { value: 2, label: 'Half-Yearly' }, { value: 4, label: 'Quarterly' }, { value: 12, label: 'Monthly' }
+      ]},
+    ],
+    charts: ['principal-interest'], hasTable: false,
+    calc: calcFD, render: renderFD,
+    assumptions: [
+      'Uses the standard compound interest formula at the selected compounding frequency.',
+      'TDS and applicable tax on interest earned are not deducted from the maturity amount shown.'
+    ],
+  },
+  {
+    id: 'rd', name: 'RD', icon: '🪙',
+    desc: 'Calculate the maturity value of a monthly Recurring Deposit.',
+    fields: [
+      { id: 'monthlyDeposit', label: 'Monthly Deposit', min: 500, max: 500000, step: 500, default: 5000, prefix: '₹' },
+      { id: 'rate', label: 'Interest Rate', min: 0, max: 15, step: 0.1, default: 7, suffix: '%' },
+      { id: 'tenureMonths', label: 'Time Period', min: 6, max: 120, step: 1, default: 60, suffix: ' mo' },
+    ],
+    charts: ['principal-interest'], hasTable: false,
+    calc: calcRD, render: renderRD,
+    assumptions: [
+      'This calculator compounds interest monthly for simplicity. Most Indian banks compound RD interest quarterly, so your bank\'s actual maturity value may differ slightly from this estimate.'
+    ],
+  },
+  {
+    id: 'retirement', name: 'Retirement', icon: '🌅',
+    desc: 'Estimate the retirement corpus you need and the monthly SIP required to get there.',
+    fields: [
+      { id: 'currentAge', label: 'Current Age', min: 18, max: 70, step: 1, default: 30, suffix: ' yrs' },
+      { id: 'retirementAge', label: 'Retirement Age', min: 40, max: 75, step: 1, default: 60, suffix: ' yrs' },
+      { id: 'monthlyExpenses', label: 'Current Monthly Expenses', min: 5000, max: 1000000, step: 1000, default: 50000, prefix: '₹' },
+      { id: 'inflation', label: 'Inflation Rate', min: 0, max: 15, step: 0.5, default: 6, suffix: '%' },
+      { id: 'preReturn', label: 'Pre-Retirement Return', min: 0, max: 30, step: 0.5, default: 12, suffix: '%' },
+      { id: 'postReturn', label: 'Post-Retirement Return', min: 0, max: 30, step: 0.5, default: 7, suffix: '%' },
+      { id: 'existingSavings', label: 'Existing Retirement Savings', min: 0, max: 100000000, step: 10000, default: 500000, prefix: '₹' },
+      { id: 'lifeExpectancy', label: 'Life Expectancy', min: 60, max: 100, step: 1, default: 85, suffix: ' yrs' },
+    ],
+    charts: [], hasTable: false,
+    calc: calcRetirement, render: renderRetirement,
+    assumptions: [
+      'Your current monthly expenses are inflated to your retirement date using the inflation rate you provide.',
+      'During retirement, withdrawals are assumed to grow with inflation while the remaining corpus earns your assumed post-retirement return (modelled using a "real rate of return").',
+      'Existing savings are assumed to grow at your pre-retirement return until you retire.',
+      'This is a planning estimate only — it does not account for taxes, healthcare cost inflation, or changes to your expenses over time.'
+    ],
+  },
+];
+
+/* =========================================================
+   7a. LEARN CONTENT (What is / How does it work / Benefits)
+   ========================================================= */
+const LEARN = {
+ "sip": {
+  "heading": "SIP",
+  "what": {
+   "title": "What is a SIP?",
+   "body": [
+    "SIP (Systematic Investment Plan) is a way to invest a fixed amount of money at regular intervals, usually every month, in a mutual fund. Instead of investing a big amount at once, you invest small amounts again and again, for example ₹5,000 on the 5th of every month.",
+    "A step-up SIP goes one step further. You increase your SIP amount by a fixed percentage every year, for example 10%, so your investment grows along with your income. This calculator supports step-up, and the increase is included in the calculation."
+   ]
+  },
+  "how": {
+   "title": "How does a SIP work?",
+   "body": [
+    "Every month your instalment is invested and then grows at the monthly return rate. Your corpus keeps growing because each instalment earns returns, and those returns also start earning returns. This is called compounding.",
+    {
+     "formula": "Balance = (Previous Balance + SIP Instalment) × (1 + Monthly Return)<br>Monthly Return = Yearly Return ÷ 12 ÷ 100"
+    },
+    "With a step-up, the SIP amount rises by your chosen percentage at the start of every new year. For a ₹5,000 SIP with a 10% step-up, you pay ₹5,000 a month in Year 1, ₹5,500 in Year 2 and ₹6,050 in Year 3.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your monthly SIP amount.",
+      "Enter the expected yearly return.",
+      "Choose the Time Period in years.",
+      "Set the annual step-up (keep it 0 for a flat SIP).",
+      "See total invested, estimated returns, final corpus, charts and a year-wise table."
+     ]
+    },
+    {
+     "example": "A ₹5,000 monthly SIP for 10 years at 12% with a 10% yearly step-up means you invest about ₹9,56,245 in total, and the estimated final corpus is about ₹16,87,163."
+    },
+    {
+     "note": "SIPs are assumed at the start of each month with a constant return. Real market-linked returns go up and down. Taxes, exit loads and fund charges are not included."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of SIP",
+   "body": [
+    {
+     "list": [
+      "<strong>Builds discipline:</strong> money is invested automatically every month, so you do not have to time the market.",
+      "<strong>Start small:</strong> you can begin with a small amount, depending on the fund.",
+      "<strong>Rupee cost averaging:</strong> when markets are low you get more units, when they are high you get fewer, so your average cost evens out over time.",
+      "<strong>Compounding:</strong> the longer you stay invested, the more your returns earn returns.",
+      "<strong>Step-up fits your income:</strong> raising your SIP every year can grow your corpus much faster than a flat SIP.",
+      "<strong>Flexible:</strong> most funds let you pause or stop a SIP when needed."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of SIP?",
+   "body": [
+    "A SIP runs under the rules of the mutual fund you choose and SEBI regulations. The usual rules are:",
+    {
+     "list": [
+      "<strong>KYC is required:</strong> you must complete KYC (PAN and identity proof) before investing in mutual funds.",
+      "<strong>You choose the amount and date:</strong> the minimum SIP amount differs from fund to fund, and the money is debited automatically from your bank account.",
+      "<strong>Pause or stop:</strong> most funds let you pause or stop a SIP, usually by giving notice a few days before the next instalment date. If instalments fail repeatedly, the SIP can get cancelled.",
+      "<strong>Exit load and lock-in:</strong> some funds charge an exit load if you sell units within a set period, and each instalment is counted from its own date. Tax-saving funds (ELSS) have a 3-year lock-in for each instalment.",
+      "<strong>Step-up facility:</strong> many funds offer a step-up (top-up) SIP, but you have to choose it when you set up the SIP. It does not happen on its own.",
+      "<strong>Taxes:</strong> gains are taxed as per the income tax rules for that type of fund and your holding period. Rates and rules change, so check the latest details.",
+      "<strong>Not guaranteed:</strong> returns are market-linked. Investing does not guarantee profit or protect you from loss."
+     ]
+    }
+   ]
+  }
+ },
+ "lumpsum": {
+  "heading": "Lumpsum",
+  "what": {
+   "title": "What is a Lumpsum investment?",
+   "body": [
+    "A lumpsum investment means putting a large amount of money into an investment at one time, for example a bonus, a maturity amount or money from selling a property, instead of investing a little every month.",
+    "A lumpsum calculator estimates what that one-time amount can grow into after some years at an assumed yearly return. This calculator also lets you add an optional fixed top-up every year."
+   ]
+  },
+  "how": {
+   "title": "How does a Lumpsum investment work?",
+   "body": [
+    "Your money grows by the same percentage each year, and each year's growth is calculated on the bigger amount from the year before. This is compounding.",
+    {
+     "formula": "Final Value = Investment × (1 + Yearly Return ÷ 100)^Years"
+    },
+    "If you add a yearly top-up, it is added at the end of each year and grows only for the years it stays invested. The last year's top-up is not added, because it would have no time to grow.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your initial investment.",
+      "Enter the expected yearly return.",
+      "Choose the Time Period in years.",
+      "Add an Annual Top-up if you plan to invest more every year (optional).",
+      "See total invested, estimated returns, final corpus, charts and a year-wise table."
+     ]
+    },
+    {
+     "example": "₹1,00,000 invested for 10 years at 12% a year grows to about ₹3,10,585. The estimated gain is about ₹2,10,585, more than double your money."
+    },
+    {
+     "note": "The return is assumed and constant. Real market-linked returns change every year. Taxes and exit loads are not included."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of Lumpsum investing",
+   "body": [
+    {
+     "list": [
+      "<strong>Whole amount works from day one:</strong> all your money starts growing immediately.",
+      "<strong>Simple:</strong> one decision, with no monthly follow-up.",
+      "<strong>Good for windfalls:</strong> a bonus, maturity amount, inheritance or sale proceeds can be put to work at once.",
+      "<strong>Strong compounding:</strong> a large amount staying invested for many years can grow a lot.",
+      "<strong>Works with a SIP:</strong> you can invest a lumpsum and also continue a monthly SIP."
+     ]
+    },
+    {
+     "note": "Your whole amount takes the market risk at the point you enter. Some investors split a large lumpsum into parts to reduce this risk."
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of Lumpsum investing?",
+   "body": [
+    "A lumpsum investment follows the rules of the fund or product you invest in. The usual rules for mutual funds are:",
+    {
+     "list": [
+      "<strong>KYC is required:</strong> you must complete KYC (PAN and identity proof) before investing in mutual funds.",
+      "<strong>Minimum amount and NAV:</strong> every fund has a minimum lumpsum amount. Units are allotted at the NAV of the day, which depends on the fund's cut-off time.",
+      "<strong>Exit load and lock-in:</strong> some funds charge an exit load if you sell units within a set period. Tax-saving funds (ELSS) have a 3-year lock-in.",
+      "<strong>Top-ups:</strong> each extra investment is a fresh purchase with its own date, NAV and holding period.",
+      "<strong>Investing a large amount:</strong> you can invest it in one go, or put it in a low-risk fund and move it in parts through an STP (Systematic Transfer Plan), if your fund house offers it.",
+      "<strong>Taxes:</strong> gains are taxed as per the income tax rules for that type of fund and your holding period. Rates and rules change, so check the latest details.",
+      "<strong>Not guaranteed:</strong> returns are market-linked. Investing does not guarantee profit or protect you from loss."
+     ]
+    }
+   ]
+  }
+ },
+ "swp": {
+  "heading": "SWP",
+  "what": {
+   "title": "What is an SWP?",
+   "body": [
+    "SWP (Systematic Withdrawal Plan) lets you keep a lump sum invested and take out a fixed amount regularly, for example every month. The money that stays invested keeps earning returns. It works like a monthly income made from your own savings.",
+    "This calculator also supports an annual withdrawal step-up, where your withdrawal increases every year to match rising expenses."
+   ]
+  },
+  "how": {
+   "title": "How does an SWP work?",
+   "body": [
+    "Every month, first your balance grows by the monthly return, then the withdrawal is taken out.",
+    {
+     "formula": "Balance = Balance × (1 + Monthly Return) − Withdrawal"
+    },
+    "The withdrawal is never more than the balance available. If the balance reaches zero, the calculation stops and the calculator tells you when the money ran out. With a step-up, the withdrawal rises by your chosen percentage at the start of every new year.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your total corpus.",
+      "Enter the monthly withdrawal.",
+      "Enter the expected yearly return and the Time Period.",
+      "Add an annual withdrawal step-up (optional).",
+      "See total withdrawn, remaining balance, whether the corpus lasts, a balance chart and a year-wise table."
+     ]
+    },
+    {
+     "example": "With ₹10,00,000, a ₹8,000 monthly withdrawal, 8% return and 10 years, you withdraw ₹9,60,000 in total and still have about ₹7,56,072 left. If you withdraw ₹15,000 a month instead, the money runs out after about 7 years 5 months. With the ₹8,000 start and a 10% yearly step-up, you withdraw about ₹15,29,993 and only about ₹27,918 remains."
+    },
+    {
+     "note": "Returns are assumed constant. In real markets, a fall in the early years can make the money run out faster than shown. Taxes on gains are not included."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of SWP",
+   "body": [
+    {
+     "list": [
+      "<strong>Regular income:</strong> you get a steady amount every month from your investment.",
+      "<strong>Your money keeps working:</strong> the balance that stays invested continues to earn returns.",
+      "<strong>You are in control:</strong> you choose the amount and can change or stop it.",
+      "<strong>Step-up for rising costs:</strong> you can raise the withdrawal every year to keep up with expenses.",
+      "<strong>Safety check:</strong> the calculator shows early if your withdrawal is too high and when the money would run out."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of SWP?",
+   "body": [
+    "An SWP is set up with a mutual fund. You choose the amount, the date and how often you want the money (for example monthly). The usual rules are:",
+    {
+     "list": [
+      "<strong>Each withdrawal sells units:</strong> on every SWP date, enough units are sold to pay you. That is why your balance falls even if the fund does well.",
+      "<strong>Exit load:</strong> if units are sold within the exit-load period, a charge may apply.",
+      "<strong>Taxes:</strong> only the gain part of each withdrawal is taxed under capital gains rules, not the full amount. Rates and rules change, so check the latest details.",
+      "<strong>Minimum balance:</strong> your fund may need a minimum balance or number of units to continue the SWP. If the balance is not enough, the SWP may stop or pay only what is left.",
+      "<strong>Change or stop:</strong> you can usually change the amount or stop the SWP by giving a request to the fund house.",
+      "<strong>Not a guaranteed income:</strong> the payment comes from your own money, and the value of what stays invested is market-linked."
+     ]
+    }
+   ]
+  }
+ },
+ "cagr": {
+  "heading": "CAGR",
+  "what": {
+   "title": "What is CAGR?",
+   "body": [
+    "CAGR (Compound Annual Growth Rate) is the steady yearly growth rate that would take an investment from its starting value to its ending value over a period.",
+    "Real investments go up and down every year. CAGR smooths all of that into one simple yearly percentage, so you can compare different investments easily."
+   ]
+  },
+  "how": {
+   "title": "How does CAGR work?",
+   "body": [
+    {
+     "formula": "CAGR = (Final Value ÷ Initial Value)^(1 ÷ Years) − 1"
+    },
+    "It assumes the money grew at the same rate every year. The year-wise table in the calculator shows how your value would grow along that steady path.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter the initial value.",
+      "Enter the final value.",
+      "Enter the Time Period in years (halves like 2.5 are allowed).",
+      "See CAGR, total growth, total gain, a chart and a year-wise table."
+     ]
+    },
+    {
+     "example": "If ₹1,00,000 grows to ₹2,50,000 in 5 years, the ratio is 2.5. Taking the 5th root gives about 1.2011, so CAGR is about 20.11% a year."
+    },
+    {
+     "note": "CAGR is best when you invest once and compare two dates. It is not the right measure for SIPs or when you add or withdraw money in between, because it ignores when each amount went in. A negative CAGR means the investment lost value, and past growth does not guarantee future returns."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of CAGR",
+   "body": [
+    {
+     "list": [
+      "<strong>Easy comparison:</strong> you can compare a mutual fund, a stock, gold or a property on the same yearly basis.",
+      "<strong>Shows time:</strong> unlike absolute return, it considers how long the growth took. 150% in 2 years is very different from 150% in 10 years.",
+      "<strong>One simple number:</strong> it smooths out the ups and downs of different years.",
+      "<strong>Quick check:</strong> it helps you see whether an investment beat another option, such as an FD."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy for using CAGR?",
+   "body": [
+    "CAGR is a measure, not a product, so these are the rules for using it correctly:",
+    {
+     "list": [
+      "<strong>Use it for one-time investments:</strong> CAGR is meant for a single starting value and a single ending value.",
+      "<strong>SIPs and irregular cash flows:</strong> when money goes in or comes out on different dates, a measure like XIRR is used instead, because it considers the dates.",
+      "<strong>How funds show returns:</strong> many fund factsheets show returns for periods longer than 1 year as CAGR, and shorter periods as absolute returns.",
+      "<strong>Compare fairly:</strong> compare investments over the same period with the same start and end dates. Different dates can change the result a lot.",
+      "<strong>This calculator's rules:</strong> the initial value must be above zero, the final value cannot be negative, and the Time Period must be above zero. A final value of zero gives a CAGR of −100%.",
+      "<strong>Past is not future:</strong> a high CAGR in the past does not guarantee the same in the future."
+     ]
+    }
+   ]
+  }
+ },
+ "emi": {
+  "heading": "EMI",
+  "what": {
+   "title": "What is an EMI?",
+   "body": [
+    "EMI (Equated Monthly Instalment) is the fixed amount you pay every month to repay a loan, such as a home, car, personal or education loan.",
+    "A part of every EMI pays the interest and the rest reduces your loan. This calculator shows your EMI, the total interest and the total amount you will pay."
+   ]
+  },
+  "how": {
+   "title": "How does an EMI work?",
+   "body": [
+    {
+     "formula": "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)<br>P = loan amount, r = yearly rate ÷ 12 ÷ 100, n = number of months"
+    },
+    "If the interest rate is 0%, the EMI is simply the loan amount divided by the number of months.",
+    "In the early years most of your EMI goes towards interest and only a small part reduces the loan. As the balance falls, the interest part shrinks and the principal part grows. The repayment schedule in the calculator shows this, in Yearly View or Monthly View.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter the loan amount.",
+      "Enter the yearly interest rate.",
+      "Choose the Time Period in years.",
+      "See your EMI, total interest, total payment, a chart and the repayment schedule."
+     ]
+    },
+    {
+     "example": "For a ₹20,00,000 loan at 9% for 20 years, the EMI is about ₹17,995. Over 20 years you pay about ₹43,18,685 in total, of which about ₹23,18,685 is interest."
+    },
+    {
+     "note": "The calculation assumes a fixed interest rate for the whole Time Period. Floating-rate changes, processing fees, insurance and other charges are not included."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of an EMI calculator",
+   "body": [
+    {
+     "list": [
+      "<strong>Plan your budget:</strong> know your monthly payment before you take a loan.",
+      "<strong>See the real cost:</strong> the total interest shows how much extra you pay over the loan.",
+      "<strong>Compare options:</strong> try different amounts, rates and time periods. A longer Time Period lowers your EMI but increases the total interest, and a shorter one does the opposite.",
+      "<strong>Understand repayment:</strong> the schedule shows how much principal and interest you pay in each year or month.",
+      "<strong>Decide how much you can afford:</strong> adjust the loan amount until the EMI fits your income."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of an EMI?",
+   "body": [
+    "Your EMI is decided by your loan agreement and your lender's policy. The usual rules are:",
+    {
+     "list": [
+      "<strong>Read the documents:</strong> the sanction letter, loan agreement and the Key Fact Statement (KFS), where applicable, show the interest rate, the Time Period, the EMI date and all charges.",
+      "<strong>Fixed or floating rate:</strong> with a fixed rate your EMI stays the same. With a floating rate, the interest follows a benchmark, so your EMI or Time Period can change. This calculator assumes a fixed rate.",
+      "<strong>Auto-debit:</strong> EMIs are usually debited automatically on a fixed date, so keep enough balance in your account.",
+      "<strong>Late or bounced EMI:</strong> a late or failed EMI can attract extra charges and can lower your credit score.",
+      "<strong>Other charges:</strong> processing fees, insurance and other charges are separate from the EMI shown here."
+     ]
+    }
+   ]
+  }
+ },
+ "loan": {
+  "heading": "Loan",
+  "what": {
+   "title": "What is the Loan calculator?",
+   "body": [
+    "This calculator goes beyond a simple EMI. It shows what happens if you pay extra towards your loan, either a fixed extra amount every month or a lump sum once a year, and compares it with paying only the regular EMI.",
+    "Paying extra is called prepayment. It reduces your loan balance faster, so you pay less interest overall."
+   ]
+  },
+  "how": {
+   "title": "How does loan prepayment work?",
+   "body": [
+    "Your EMI stays the same. Any extra payment goes straight towards the loan principal, so the balance falls faster and interest is charged on a smaller amount from then on. Because of this, the loan finishes earlier. The last payment can be smaller than a full EMI.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter the loan amount, interest rate and Time Period.",
+      "Add an Extra Monthly Prepayment and/or an Annual Lump-sum Prepayment. Keep both at 0 to see the normal loan.",
+      "See interest saved, time saved and when the loan closes.",
+      "Open the Monthly or Yearly schedule to see the balance fall."
+     ]
+    },
+    {
+     "example": "On a ₹20,00,000 loan at 9% for 20 years, paying an extra ₹5,000 every month closes the loan in about 11 years 10 months instead of 20 years. Total interest falls from about ₹23,18,685 to about ₹12,51,313, a saving of about ₹10,67,372."
+    },
+    {
+     "note": "The calculation assumes a fixed interest rate. Prepayment charges, processing fees and rate changes are not included. The annual lump sum is applied at the end of every 12th month."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of prepaying a loan",
+   "body": [
+    {
+     "list": [
+      "<strong>Save interest:</strong> a smaller balance means less interest every month.",
+      "<strong>Become debt-free sooner:</strong> your loan can close years earlier.",
+      "<strong>See the exact effect:</strong> the with-and-without comparison shows how much each prepayment saves.",
+      "<strong>Flexible:</strong> try a monthly extra amount, a yearly lump sum, or both.",
+      "<strong>Helps you decide:</strong> compare your loan's interest rate with the return you can realistically expect after tax. Prepaying saves a known amount of interest, while investment returns are not guaranteed."
+     ]
+    },
+    {
+     "note": "Keep an emergency fund before prepaying, and check your lender's prepayment charges."
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the prepayment rules &amp; policy of a loan?",
+   "body": [
+    "Prepayment rules depend on your loan type and your lender. The main points are:",
+    {
+     "list": [
+      "<strong>Part-prepayment and foreclosure:</strong> paying some extra is called part-prepayment, and closing the whole loan early is called foreclosure. Some lenders set a minimum prepayment amount, so check yours.",
+      "<strong>Prepayment charges:</strong> RBI rules do not allow lenders to charge a prepayment penalty on floating-rate loans given to individuals (for loans sanctioned or renewed on or after 1 January 2026, and floating-rate home loans to individuals were already covered earlier). Fixed-rate loans may still carry a charge as per the agreement. Rules can change, so read your own sanction letter.",
+      "<strong>Reduce the Time Period or the EMI:</strong> after a prepayment, your lender may let you choose between reducing the Time Period or reducing the EMI. This calculator uses reducing the Time Period, which usually saves more interest.",
+      "<strong>Ask for a new schedule:</strong> after prepaying, ask for an updated repayment schedule. When the loan closes, collect your no-dues certificate and your original documents.",
+      "<strong>Tax benefits:</strong> deductions on home or education loan interest depend on the current income tax rules. Check the latest details."
+     ]
+    }
+   ]
+  }
+ },
+ "goalsip": {
+  "heading": "Goal SIP",
+  "what": {
+   "title": "What is a Goal SIP?",
+   "body": [
+    "A Goal SIP calculator works backwards. You enter the amount you want in the future, for a house, your child's education or any other goal, and it tells you the monthly SIP you need to start with.",
+    "You can also add your current savings and an annual step-up, so the plan matches your situation."
+   ]
+  },
+  "how": {
+   "title": "How does a Goal SIP work?",
+   "body": [
+    "First, your current savings are grown at the expected return until the goal date. The remaining gap is what your SIP must cover. The calculator then finds the starting monthly SIP, which rises by your step-up percentage every year, that fills this gap.",
+    "It finds the answer by repeated trial, so the result can differ by a few rupees from a hand calculation. SIPs are assumed to be invested at the start of each month.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your Target Amount.",
+      "Add your Current Savings, if any.",
+      "Enter the expected yearly return and the Time Period.",
+      "Set the Annual SIP Step-up (keep it 0 for the same SIP every month).",
+      "See the required monthly SIP, the future value of your savings and the gap the SIP must cover."
+     ]
+    },
+    {
+     "example": "To reach ₹50,00,000 in 15 years at 12% with no current savings, you need about ₹9,909 a month if the SIP stays the same. If you raise the SIP by 10% every year, you can start with about ₹5,758 a month."
+    },
+    {
+     "note": "The return is assumed constant. If real returns are lower, you may fall short, so review your plan once a year. Inflation is not applied to your target, so enter a target that already includes the expected rise in prices."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of a Goal SIP calculator",
+   "body": [
+    {
+     "list": [
+      "<strong>Clear target:</strong> it turns a goal like \"₹50 lakh in 15 years\" into a monthly number you can act on.",
+      "<strong>Easier start:</strong> a step-up lets you begin with a smaller SIP and increase it as your income grows.",
+      "<strong>Counts your savings:</strong> money you already have is included, so you do not over-invest.",
+      "<strong>Shows the power of time:</strong> the same goal needs a much smaller SIP over 20 years than over 10, so starting early helps a lot."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of a Goal SIP?",
+   "body": [
+    "A Goal SIP calculator is a planning tool, so the rules below are about using it well:",
+    {
+     "list": [
+      "<strong>It does not buy any product:</strong> to invest, you start a SIP in a mutual fund, which follows the usual SIP rules such as KYC, exit load and taxes.",
+      "<strong>Enter the target in future rupees:</strong> inflation is not applied to your target, so enter the amount you will really need at that time.",
+      "<strong>The step-up must be real:</strong> the plan works only if you actually raise your SIP by the chosen percentage every year, and many funds need you to set up a step-up facility.",
+      "<strong>Match the risk to the time left:</strong> money needed in a few years can be hurt by a market fall just before the goal, so many people take less risk as the goal comes closer.",
+      "<strong>Review every year:</strong> compare your actual value with the plan and adjust the SIP if needed.",
+      "<strong>Not guaranteed:</strong> returns are market-linked. Investing does not guarantee profit or protect you from loss."
+     ]
+    }
+   ]
+  }
+ },
+ "fd": {
+  "heading": "FD",
+  "what": {
+   "title": "What is a Fixed Deposit (FD)?",
+   "body": [
+    "An FD is a deposit where you keep your money with a bank for a fixed time at a fixed interest rate. The interest is added to your deposit at regular intervals, and you get the full amount at maturity.",
+    "An FD calculator shows how much your deposit will become at maturity and how much interest you will earn."
+   ]
+  },
+  "how": {
+   "title": "How does an FD work?",
+   "body": [
+    {
+     "formula": "Maturity = P × (1 + r ÷ n)^(n × t)<br>P = deposit, r = yearly rate as a decimal, n = compounding times a year, t = years"
+    },
+    "More frequent compounding gives slightly more interest, because interest starts earning interest sooner. Many banks in India compound quarterly, but you can choose Yearly, Half-Yearly, Quarterly or Monthly in the calculator.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter the deposit amount.",
+      "Enter the interest rate your bank offers.",
+      "Choose the Time Period in years.",
+      "Select the compounding frequency.",
+      "See the maturity amount, interest earned and a chart."
+     ]
+    },
+    {
+     "example": "₹1,00,000 at 7% for 5 years with quarterly compounding becomes about ₹1,41,478, so the interest earned is about ₹41,478."
+    },
+    {
+     "note": "Interest on FDs is taxable, and TDS and income tax are not deducted in this estimate. Withdrawing early usually has a penalty, so the actual payout may differ."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of an FD",
+   "body": [
+    {
+     "list": [
+      "<strong>Fixed and predictable:</strong> you know the rate and the maturity amount in advance.",
+      "<strong>Simple:</strong> easy to understand and easy to open.",
+      "<strong>No market ups and downs:</strong> the rate is fixed when you deposit, unlike market-linked investments.",
+      "<strong>Choose your time:</strong> you can pick a Time Period that matches your goal.",
+      "<strong>Easy comparison:</strong> try different banks' rates and compounding to see which gives more."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of an FD?",
+   "body": [
+    "FD rules are set by your bank. The usual rules are:",
+    {
+     "list": [
+      "<strong>Minimum amount and Time Period:</strong> banks set a minimum deposit and a range of tenures, and the interest rate depends on the Time Period.",
+      "<strong>Payout options:</strong> in a cumulative FD, interest is added and paid at maturity (this is what the calculator shows). In a non-cumulative FD, interest is paid out monthly, quarterly or yearly, so the maturity amount is lower.",
+      "<strong>Premature withdrawal:</strong> most banks allow it, but usually with a penalty on the interest rate.",
+      "<strong>Auto-renewal:</strong> on maturity, the FD may be renewed at the rate prevailing then, so check your instruction.",
+      "<strong>Senior citizens:</strong> they usually get a slightly higher rate.",
+      "<strong>Tax and TDS:</strong> interest is added to your income and taxed as per your tax slab. Banks deduct TDS if your interest crosses a yearly limit, and you may submit Form 15G/15H if you are eligible. Limits change, so check the latest rules.",
+      "<strong>Deposit insurance:</strong> bank deposits are insured by DICGC up to ₹5 lakh per depositor per bank (principal and interest together, across all your deposits in that bank). This limit can change in future."
+     ]
+    }
+   ]
+  }
+ },
+ "rd": {
+  "heading": "RD",
+  "what": {
+   "title": "What is a Recurring Deposit (RD)?",
+   "body": [
+    "An RD lets you deposit a fixed amount every month for a fixed period at a fixed interest rate. At maturity you receive everything you deposited plus the interest.",
+    "An RD calculator estimates the maturity amount and the interest you earn. It is a good way to build a regular savings habit."
+   ]
+  },
+  "how": {
+   "title": "How does an RD work?",
+   "body": [
+    "Each month's deposit is added, and the balance grows by the monthly interest (yearly rate ÷ 12). Deposits are assumed at the start of each month.",
+    "Many banks compound RD interest quarterly, so this calculator may differ slightly from your bank's figure.",
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your monthly deposit.",
+      "Enter the interest rate.",
+      "Enter the Time Period in months (for example 60 for 5 years).",
+      "See the maturity amount, total deposited, interest earned and a chart."
+     ]
+    },
+    {
+     "example": "Depositing ₹5,000 every month for 60 months at 7% gives about ₹3,60,053. You deposit ₹3,00,000 and earn about ₹60,053 in interest."
+    },
+    {
+     "note": "Interest is taxable and TDS rules may apply. This calculator uses monthly compounding for simplicity, so check your bank's exact maturity value."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of an RD",
+   "body": [
+    {
+     "list": [
+      "<strong>Builds a habit:</strong> a fixed monthly deposit makes saving regular.",
+      "<strong>Fixed rate:</strong> your interest rate does not change during the Time Period.",
+      "<strong>Start small:</strong> suits people who earn monthly and do not have a lump sum.",
+      "<strong>Goal-friendly:</strong> useful for short and medium-term goals like a trip, a gadget or a fee payment."
+     ]
+    },
+    {
+     "note": "Keep your emergency fund separate, because RD money is locked. Missing a monthly deposit can lead to a penalty at most banks."
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of an RD?",
+   "body": [
+    "RD rules are set by your bank. The usual rules are:",
+    {
+     "list": [
+      "<strong>Fixed monthly date:</strong> you have to deposit the chosen amount on time every month.",
+      "<strong>Missed instalments:</strong> banks usually charge a small penalty for a late instalment, and too many missed ones can lead to closure of the RD. Rules differ by bank.",
+      "<strong>Premature closure:</strong> allowed at most banks, but with a penalty.",
+      "<strong>Compounding:</strong> many banks compound RD interest quarterly. This calculator uses monthly compounding, so check your bank's maturity value.",
+      "<strong>Tax and TDS:</strong> interest is added to your income and taxed as per your tax slab. Banks deduct TDS if your interest crosses a yearly limit, and you may submit Form 15G/15H if you are eligible. Limits change, so check the latest rules.",
+      "<strong>Deposit insurance:</strong> bank deposits are insured by DICGC up to ₹5 lakh per depositor per bank (principal and interest together, across all your deposits in that bank). This limit can change in future."
+     ]
+    }
+   ]
+  }
+ },
+ "retirement": {
+  "heading": "Retirement",
+  "what": {
+   "title": "What is a Retirement calculator?",
+   "body": [
+    "It estimates how much money you will need on the day you retire so that your expenses are covered for the rest of your life, and how much you should invest every month to reach that amount."
+   ]
+  },
+  "how": {
+   "title": "How does retirement planning work?",
+   "body": [
+    {
+     "steps": [
+      "Your current monthly expenses are increased by inflation up to your retirement age.",
+      "The calculator finds the corpus needed to pay those growing expenses until your life expectancy, using the real return (after inflation) during retirement.",
+      "Your existing savings are grown at your pre-retirement return and subtracted.",
+      "The remaining gap is converted into a monthly SIP, invested at the start of each month with no step-up."
+     ]
+    },
+    "How to use the calculator:",
+    {
+     "steps": [
+      "Enter your current age and retirement age.",
+      "Enter your current monthly expenses and the inflation rate.",
+      "Enter the expected return before and after retirement.",
+      "Add your existing retirement savings and your life expectancy.",
+      "See the corpus needed, the monthly SIP required (or your surplus) and your monthly expense at retirement."
+     ]
+    },
+    {
+     "example": "At age 30, planning to retire at 60 with ₹50,000 monthly expenses, 6% inflation, 12% return before and 7% after retirement, ₹5,00,000 saved and life expectancy 85: your monthly expense at retirement becomes about ₹2,87,175, you need a corpus of about ₹7.68 crore, your savings grow to about ₹1.50 crore, and you need a monthly SIP of about ₹17,501 for the remaining gap."
+    },
+    {
+     "note": "This is a planning estimate only. It does not include taxes, rising medical costs, one-time expenses or changes in lifestyle. Returns are assumed constant, so update the numbers every year or after big life changes."
+    }
+   ]
+  },
+  "benefits": {
+   "title": "Benefits of a Retirement calculator",
+   "body": [
+    {
+     "list": [
+      "<strong>Real numbers:</strong> it turns \"I want to retire comfortably\" into a target corpus and a monthly amount.",
+      "<strong>Shows the effect of inflation:</strong> at 6% inflation, prices become roughly 5.7 times higher in 30 years, so today's expenses look very different at retirement.",
+      "<strong>Counts your savings:</strong> existing savings are included, and you see a surplus if you are already on track.",
+      "<strong>Reward for starting early:</strong> change your retirement age or current age to see how waiting increases the SIP you need."
+     ]
+    }
+   ]
+  },
+  "policy": {
+   "title": "What are the rules &amp; policy of retirement planning?",
+   "body": [
+    "A retirement calculator is a planning tool, so these are the points to keep in mind:",
+    {
+     "list": [
+      "<strong>It is not a product:</strong> retirement money can be kept in different options (such as EPF, PPF, NPS, mutual funds and FDs), and each has its own rules, lock-ins and taxes. Check the latest rules of the options you choose.",
+      "<strong>Assumptions drive the answer:</strong> inflation, returns, retirement age and life expectancy. Small changes can change the corpus a lot, so try a few versions.",
+      "<strong>Life expectancy:</strong> a higher number is a safer assumption, because it plans for your money to last longer.",
+      "<strong>What it does not include:</strong> taxes, rising medical costs, one-time expenses and changes in lifestyle. Keep a separate health insurance cover and an emergency fund.",
+      "<strong>Review every year</strong> or after big life events such as a job change or marriage.",
+      "<strong>Not guaranteed:</strong> returns are market-linked. Investing does not guarantee profit or protect you from loss."
+     ]
+    }
+   ]
+  }
+ }
+};
+
+/* =========================================================
+   7b. LEARN CONTENT, written directly below each calculator (no click needed)
+   ========================================================= */
+function renderBlocks(blocks){
+  return blocks.map(b => {
+    if(typeof b === 'string') return `<p>${b}</p>`;
+    if(b.formula) return `<div class="formula">${b.formula}</div>`;
+    if(b.list) return `<ul>${b.list.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    if(b.steps) return `<ol>${b.steps.map(i => `<li>${i}</li>`).join('')}</ol>`;
+    if(b.example) return `<div class="example-box"><strong>Example:</strong> ${b.example}</div>`;
+    if(b.note) return `<div class="note-box"><strong>Keep in mind:</strong> ${b.note}</div>`;
+    return '';
+  }).join('');
+}
+
+const POLICY_COMMON = { note: "This page is general information, not personal advice. Rules, tax rates and charges change, so check the latest details with your bank, fund house or a qualified advisor before you decide. This calculator does not send your numbers to any server, and saved calculations stay in your own browser." };
+
+function learnInlineHTML(calcId){
+  const d = LEARN[calcId];
+  if(!d) return '';
+  const section = sec => `<section class="learn-section"><h4>${sec.title}</h4>${renderBlocks(sec.body)}</section>`;
+  const policy = { title: d.policy.title, body: d.policy.body.concat([POLICY_COMMON]) };
+  return `<div class="learn-inline"><h3 class="learn-title">📘 Learn more about ${d.heading}</h3>${section(d.what)}${section(d.how)}${section(d.benefits)}${section(policy)}</div>`;
+}
+
+/* =========================================================
+   8. GENERIC PANEL SHELL + LISTENERS
+   ========================================================= */
+function panelShell(cfg){
+  return `
+  <section class="panel" id="panel-${cfg.id}" role="tabpanel" aria-labelledby="tab-${cfg.id}">
+    <div class="panel-head">
+      <h2>${cfg.icon} ${cfg.name} Calculator</h2>
+      <p class="sub">${cfg.desc}</p>
+    </div>
+    <div class="calc-toolbar">
+      <button type="button" class="btn-sm" onclick="resetCalc('${cfg.id}')">↺ Reset</button>
+      <button type="button" class="btn-sm" onclick="saveCalc('${cfg.id}', event)">💾 Save</button>
+      <button type="button" class="btn-sm" onclick="copyResults('${cfg.id}', event)">📋 Copy</button>
+      <button type="button" class="btn-sm" onclick="shareCalc('${cfg.id}', event)">🔗 Share</button>
+    </div>
+    <div class="grid">${cfg.fields.map(f => fieldHTML(cfg.id, f)).join('')}</div>
+    <div class="validation-msg" id="${cfg.id}-error" hidden role="alert"></div>
+    <div class="results" id="${cfg.id}-results" aria-live="polite"></div>
+    ${cfg.charts.map(c => `<div class="chart-wrap"><canvas id="${cfg.id}-${c}" role="img" aria-label="${cfg.name} chart"></canvas></div>`).join('')}
+    ${cfg.hasTable ? `${cfg.toggleTable ? `<div class="table-toolbar" id="${cfg.id}-table-toolbar"></div>` : ''}<div class="table-wrap"><table><thead id="${cfg.id}-thead"></thead><tbody id="${cfg.id}-tbody"></tbody></table></div>` : ''}
+    <div class="assumptions"><strong>Assumptions:</strong><ul>${cfg.assumptions.map(a => `<li>${a}</li>`).join('')}</ul></div>
+    ${learnInlineHTML(cfg.id)}
+  </section>`;
+}
+
+function attachCalcListeners(cfg){
+  const handler = debounce(() => doCalc(cfg.id), 100);
+  cfg.fields.forEach(f => {
+    const id = `${cfg.id}-${f.id}`;
+    if(f.type === 'select' || f.type === 'checkbox'){
+      const el = document.getElementById(id);
+      if(el) el.addEventListener('change', handler);
+    } else {
+      const num = document.getElementById(id), range = document.getElementById(id + '-range'), val = document.getElementById(id + '-val');
+      if(!num || !range) return;
+      num.addEventListener('input', () => { range.value = num.value; val.textContent = (f.prefix||'') + num.value + (f.suffix||''); handler(); });
+      range.addEventListener('input', () => { num.value = range.value; val.textContent = (f.prefix||'') + range.value + (f.suffix||''); handler(); });
+    }
+  });
+}
+
+function getValues(cfg){
+  const v = {};
+  cfg.fields.forEach(f => {
+    const id = `${cfg.id}-${f.id}`;
+    const el = document.getElementById(id);
+    if(!el){ v[f.id] = f.default; return; }
+    if(f.type === 'checkbox') v[f.id] = el.checked;
+    else if(f.type === 'select') v[f.id] = el.value;
+    else v[f.id] = toNum(el.value);
+  });
+  return v;
+}
+
+function applyParams(cfg, params){
+  cfg.fields.forEach(f => {
+    if(!params.has(f.id)) return;
+    const id = `${cfg.id}-${f.id}`;
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(f.type === 'checkbox'){ el.checked = params.get(f.id) === '1'; }
+    else {
+      el.value = params.get(f.id);
+      const range = document.getElementById(id + '-range'); if(range) range.value = el.value;
+      const val = document.getElementById(id + '-val'); if(val) val.textContent = (f.prefix||'') + el.value + (f.suffix||'');
+    }
+  });
+}
+
+function resetCalc(calcId){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  if(!cfg) return;
+  cfg.fields.forEach(f => {
+    const id = `${cfg.id}-${f.id}`;
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(f.type === 'checkbox'){ el.checked = f.default; }
+    else if(f.type === 'select'){ el.value = f.default; }
+    else {
+      el.value = f.default;
+      const range = document.getElementById(id + '-range'); if(range) range.value = f.default;
+      const val = document.getElementById(id + '-val'); if(val) val.textContent = (f.prefix||'') + f.default + (f.suffix||'');
+    }
+  });
+  doCalc(calcId);
+}
+
+function doCalc(calcId){
+  const cfg = CALCULATORS.find(c => c.id === calcId);
+  if(!cfg) return;
+  const values = getValues(cfg);
+  const result = cfg.calc(values);
+  cfg.render(result, values, cfg);
+}
+
+/* =========================================================
+   10. TABS, ROUTING (hash + query params), INIT
+   ========================================================= */
+const renderedCalcs = new Set();
+
+function parseInitialHash(){
+  const raw = location.hash.replace('#', '');
+  const [id, query] = raw.split('?');
+  return { id: id || 'sip', params: query ? new URLSearchParams(query) : null };
+}
+
+const BASE_TITLE = document.title;
+
+function activateTab(id, pushHash = true){
+  setActiveTab(id);
+  document.title = BASE_TITLE;
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  if(!renderedCalcs.has(id) && CALCULATORS.some(c => c.id === id)){
+    doCalc(id);
+    renderedCalcs.add(id);
+  }
+  if(pushHash) history.pushState(null, '', '#' + id);
+}
+function setActiveTab(id){
+  document.querySelectorAll('.tab').forEach(t => {
+    const active = t.dataset.id === id;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+}
+
+// Single router: reads the URL hash and shows the matching calculator.
+// Old #learn-<id> links now simply open that calculator, where the guide is written below.
+function route(){
+  const { id } = parseInitialHash();
+  const calcId = id.replace(/^learn-/, '');
+  activateTab(CALCULATORS.some(c => c.id === calcId) ? calcId : 'sip', false);
+}
+window.addEventListener('popstate', route);
+window.addEventListener('hashchange', route);
+
+document.addEventListener('DOMContentLoaded', () => {
+  const tabList = CALCULATORS.map(c => ({ id: c.id, name: c.name, icon: c.icon }));
+
+  document.getElementById('tabs').innerHTML = tabList.map(t =>
+    `<button type="button" class="tab" id="tab-${t.id}" role="tab" data-id="${t.id}" aria-selected="false" onclick="activateTab('${t.id}')">${t.icon} ${t.name}</button>`
+  ).join('');
+
+  document.getElementById('panels').innerHTML = CALCULATORS.map(panelShell).join('');
+
+  CALCULATORS.forEach(cfg => {
+    attachCalcListeners(cfg);
+  });
+
+  const { id, params } = parseInitialHash();
+  if(params){
+    const cfg = CALCULATORS.find(c => c.id === id);
+    if(cfg) applyParams(cfg, params);
+  }
+  route();
+
+  renderSavedList();
+});
+</script>
+</body>
+</html>
